@@ -142,13 +142,12 @@
     owner: "{{ docker_user }}"
   become: true
 
-- name: "Open port {{ prometheus_port }} in Firewalld"
-  when: false
+- name: "Open port {{ prometheus.ports.prometheus }} in Firewalld"
   ignore_errors: true # TODO: Write a proper 'when'
   notify: "Restart Firewalld"
   become: true
   firewalld:
-    port: "{{ prometheus_port }}/tcp"
+    port: "{{ prometheus.ports.prometheus }}/tcp"
     state: enabled
     permanent: true
 

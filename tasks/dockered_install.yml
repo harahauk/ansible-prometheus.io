@@ -54,7 +54,7 @@
   register: uid
 
 - ansible.builtin.set_fact:
-    uid: "{{ uid |combined(dict([('ansible_facts', combined(dict[('getent_passwd', '1000:1000')]))])) }}"
+    uid: "{{ uid | default({}) | combine({'ansible_facts': dict()}) }}"
 
 - debug:
     msg: "User ID of {{ prometheus_docker_user }} is {{ uid }}"

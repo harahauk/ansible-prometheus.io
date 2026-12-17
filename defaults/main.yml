@@ -7,10 +7,17 @@ prometheus_version: "latest" # "3.9.1"
 prometheus_docker_image: "prom/prometheus:{{ prometheus_version }}"
 prometheus_docker_user: "prometheus"
 
+# prometheus_directories:
+#  extraction: "/usr/local/lib64"
+#  data: "/var/lib/prometheus"
+#  logs: "/var/log/prometheus"
+
+prometheus_base_dir: "/home/{{ prometheus_docker_user }}/.config/docker-data/prometheus"
 prometheus_directories:
-  extraction: "/usr/local/lib64"
-  data: "/var/lib/prometheus"
-  logs: "/var/log/prometheus"
+  extraction: "{{ prometheus_base_dir }}/extraction"
+  data: "{{ prometheus_base_dir }}/data"
+  logs: "{{ prometheus_base_dir }}/logs"
+
 
 # TODO: make optional # 9090: Prometheus server web UI and API
 # TODO: make optional # 9091: Pushgateway (when you need to push metrics instead of having them scraped)

@@ -1,5 +1,7 @@
 ---
 # tasks file for ansible-docker-prometheus
+- debug:
+    msg: "{{ prometheus }}"
 
 - name: "Create the network used by prometheus to be able to communicate with proxy and ELK-stack"
   when: false

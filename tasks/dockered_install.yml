@@ -31,7 +31,6 @@
     path: "{{ item.value }}"
     owner: "{{ prometheus_docker_user }}"
   become: true
-  become_user: "{{ docker_user }}"
   with_items: "{{ prometheus.docker.volumes | dict2items }}"
 
 #TODO: Test - much is rewritten

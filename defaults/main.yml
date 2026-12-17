@@ -6,6 +6,12 @@ prometheus_dockered_install: true
 prometheus_version: "latest" # "3.9.1"
 prometheus_docker_image: "prom/prometheus:{{ prometheus_version }}"
 prometheus_docker_user: "prometheus"
+
+prometheus_directories:
+  extraction: "/usr/local/lib64"
+  data: "/var/lib/prometheus"
+  logs: "/var/log/prometheus"
+
 # TODO: make optional # 9090: Prometheus server web UI and API
 # TODO: make optional # 9091: Pushgateway (when you need to push metrics instead of having them scraped)
 # TODO: make optional # 9093: Alertmanager
@@ -17,10 +23,6 @@ prometheus_docker_user: "prometheus"
 
 prometheus:
   user: "{{ prometheus_docker_user }}"
-  directories:
-    extraction: "/usr/local/lib64"
-    data: "/var/lib/prometheus"
-    logs: "/var/log/prometheus"
   ports:
     prometheus: 9090
     pushgateway: 9091
@@ -30,13 +32,11 @@ prometheus:
     elasticsearch_exporter: 9114
     blackbox_exporter: 9115
     snmp_exporter: 9182
-#  docker:
-#    image: "{{ prometheus_docker_image }}"
-#    container_name: "prometheus"
-#    volumes:
-#      - "{{ prometheus.directories.data }}:/prometheus"
-#      - "{{ prometheus.directories.logs }}:/var/log/prometheus"
-#    networks: # TODO: - [ ] Needs review and testing. Define the networks you want Prometheus to have access to
-#      - "bridge"
-#      - "webproxy"
-#      - "elk_backend"
+  docker:
+    image: "{{ prometheus_docker_image }}"
+    container_name: "prometheus"
+    volumes: prometheus_directories | dict2items # | map(attribute='value') | list
+    networks: # TODO: - [ ] Needs review and testing. Define the networks you want Prometheus to have access to
+      - "bridge"
+      - "webproxy"
+      - "elk_backend"

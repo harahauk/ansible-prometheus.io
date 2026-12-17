@@ -1,6 +1,14 @@
 ---
 # tasks file for ansible-prometheus.io
 
+- name: "If prometheus_dockered_install is set to true, include dockered_install.yml"
+  ansible.builtin.include_tasks: dockered_install.yml
+  when: prometheus_dockered_install
+
+- name: Stop play for a Docker-based Prometheus installation
+  ansible.builtin.meta: end_play
+  when: prometheus_dockered_install
+
 - name: Scraping the HTML from https://prometheus.io/download/
   ansible.builtin.uri:
     url: "https://prometheus.io/download/"

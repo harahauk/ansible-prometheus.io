@@ -54,6 +54,8 @@
   register: uid
 
 - ansible.builtin.set_fact:
+    fake_value: "{{ list() }}"
+    fake_user: "{{ dict() | combine({'getent_passwd': fake_value}) }}"
     uid: "{{ uid | default({}) | combine({'ansible_facts': dict()}) }}"
 
 - debug:

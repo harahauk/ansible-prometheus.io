@@ -30,3 +30,9 @@ prometheus:
     elasticsearch_exporter: 9114
     blackbox_exporter: 9115
     snmp_exporter: 9182
+  docker:
+    image: "{{ prometheus_docker_image }}"
+    container_name: "prometheus"
+    volumes:
+      - "{{ prometheus.directories.data }}:/prometheus"
+      - "{{ prometheus.directories.logs }}:/var/log/prometheus"

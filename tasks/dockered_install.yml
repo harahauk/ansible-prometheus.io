@@ -103,7 +103,7 @@
     restart_policy: "unless-stopped"
     volumes: "{{ prometheus.docker.volumes | dict2items | list }}"
     published_ports:
-      - "{{ prometheus_bind_interface }}:{{ prometheus_port }}:{{ prometheus_port }}"
+      - "{{ prometheus_bind_interface }}:{{ prometheus.ports.prometheus }}:{{ prometheus.ports.prometheus }}"
     # env:
     #   ## GF_<SectionName>_<KeyName>
     #   # Used for overriding prometheus.ini-values.

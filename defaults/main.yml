@@ -21,15 +21,15 @@ prometheus:
     extraction: "/usr/local/lib64"
     data: "/var/lib/prometheus"
     logs: "/var/log/prometheus"
-#  ports:
-#    prometheus: 9090
-#    pushgateway: 9091
-#    alertmanager: 9093
-#    node_exporter: 9100
-#    mysql_exporter: 9104
-#    elasticsearch_exporter: 9114
-#    blackbox_exporter: 9115
-#    snmp_exporter: 9182
+  ports:
+    prometheus: 9090
+    pushgateway: 9091
+    alertmanager: 9093
+    node_exporter: 9100
+    mysql_exporter: 9104
+    elasticsearch_exporter: 9114
+    blackbox_exporter: 9115
+    snmp_exporter: 9182
 #  docker:
 #    image: "{{ prometheus_docker_image }}"
 #    container_name: "prometheus"

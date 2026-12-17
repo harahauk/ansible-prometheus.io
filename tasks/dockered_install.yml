@@ -59,6 +59,7 @@
     fake_value:
       - 1000
       - 1000
+- ansible.builtin.set_fact:
     fake_user: "{{ dict() | combine({'getent_passwd': fake_value}) }}"
 - debug:
     msg: "Fake user is {{ fake_user }}"

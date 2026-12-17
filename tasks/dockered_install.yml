@@ -54,7 +54,7 @@
   register: uid
 
 - ansible.builtin.set_fact:
-  uid: '{{ "{\"_testuser\":\"1000:1000\}" | from_json }}'
+   uid: '{{ "{\"_testuser\":\"1000:1000\}" | from_json }}'
 
 - debug:
     msg: "User ID of {{ prometheus_docker_user }} is {{ uid }}"

@@ -35,7 +35,7 @@ prometheus:
   docker:
     image: "{{ prometheus_docker_image }}"
     container_name: "prometheus"
-    volumes: prometheus_directories | dict2items # | map(attribute='value') | list
+    volumes: prometheus_directories # | map(attribute='value') | list
     networks: # TODO: - [ ] Needs review and testing. Define the networks you want Prometheus to have access to
       - "bridge"
       - "webproxy"

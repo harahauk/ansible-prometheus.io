@@ -53,21 +53,28 @@
     key: "{{ prometheus_docker_user }}"
   register: uid
 
-- name: "In '--check' mode we create fake values"
-  when: ansible_check_mode
-  ansible.builtin.set_fact:
-    fake_value:
-      testuser: 1000
-- ansible.builtin.set_fact:
-    fake_user: "{{ dict() | combine({'getent_passwd': fake_value}) }}"
-- ansible.builtin.set_fact:
-    prometheus_docker_user: "ansible" # TODO: dynamic
-- debug:
-    msg: "Fake user is {{ fake_user }}"
-- set_fact:
-    uid: "{{ uid | default({}) | combine({'ansible_facts': fake_user}) }}"
-- ansible.builtin.set_fact:
-    user_id:  "{{ (uid['ansible_facts']['getent_passwd'] | dict2items | first).value[1] | default(1000) }}"
+- name: "Get the user ID of the docker-user"
+  when: ansible_check_mode # Reliant on user being created above, so skip in check-mode
+  getent:
+    database: passwd
+    key: "{{ 'ansible' }}"
+  register: uid
+
+# - name: "In '--check' mode we create fake values"
+#   when: ansible_check_mode
+#   ansible.builtin.set_fact:
+#     fake_value:
+#       testuser: 1000
+# - ansible.builtin.set_fact:
+#     fake_user: "{{ dict() | combine({'getent_passwd': fake_value}) }}"
+# - ansible.builtin.set_fact:
+#     prometheus_docker_user: "ansible" # TODO: dynamic
+# - debug:
+#     msg: "Fake user is {{ fake_user }}"
+# - set_fact:
+#     uid: "{{ uid | default({}) | combine({'ansible_facts': fake_user}) }}"
+# - ansible.builtin.set_fact:
+#     user_id:  "{{ (uid['ansible_facts']['getent_passwd'] | dict2items | first).value[1] | default(1000) }}"
 
 - debug:
     msg: "{{ uid }} and user_id is {{ user_id }}"

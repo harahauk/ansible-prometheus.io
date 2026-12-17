@@ -73,11 +73,12 @@
 #     msg: "Fake user is {{ fake_user }}"
 # - set_fact:
 #     uid: "{{ uid | default({}) | combine({'ansible_facts': fake_user}) }}"
-# - ansible.builtin.set_fact:
-#     user_id:  "{{ (uid['ansible_facts']['getent_passwd'] | dict2items | first).value[1] | default(1000) }}"
+
+- ansible.builtin.set_fact:
+    user_id:  "{{ (uid['ansible_facts']['getent_passwd'] | dict2items | first).value[1] | default(1000) }}"
 
 - debug:
-    msg: "{{ uid }} " # and user_id is {{ user_id }}"
+    msg: "{{ uid }}  and user_id is {{ user_id }}"
 
 - name: "Create docker-container for prometheus"
   become: true

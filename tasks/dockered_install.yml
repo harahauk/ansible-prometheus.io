@@ -20,6 +20,7 @@
   become: true
 
 - name: "Create data directories for docker container"
+  when: not ansible_check_mode # Reliant on user being created above, so skip in check-mode
   file:
     state: directory
     path: "{{ item.value }}"
@@ -46,23 +47,25 @@
   when: false
 
 - name: "Get the user ID of the docker-user"
+  when: not ansible_check_mode # Reliant on user being created above, so skip in check-mode
   getent:
     database: passwd
-    key: "{{ docker_user }}"
+    key: "{{ prometheus_docker_user }}"
   register: uid
 
 - name: "Create docker-container for prometheus"
   docker_container:
     user: "{{ (uid['ansible_facts']['getent_passwd'] | dict2items | first).value[1] }}"
-    hostname: "{{ prometheus.container_name }}"
+    hostname: "{{ prometheus.docker.container_name }}"
     pull: true
-    name: "{{ prometheus.container_name }}"
-    image: "{{ prometheus.docker_image }}"
+    name: "{{ prometheus.docker.container_name }}"
+    image: "{{ prometheus.docker.image }}"
     state: "started"
     restart_policy: "unless-stopped"
-    volumes: "{{ prometheus.volumes }}"
-    published_ports:
-    - "{{ prometheus_bind_interface }}:{{ prometheus_port }}:{{ prometheus_port }}"
+    volumes: "{{ prometheus.docker.volumes }}"
+    
+    # TODO: published_ports:
+    #- "{{ prometheus_bind_interface }}:{{ prometheus_port }}:{{ prometheus_port }}"
     # env:
     #   ## GF_<SectionName>_<KeyName>
     #   # Used for overriding prometheus.ini-values.

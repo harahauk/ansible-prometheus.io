@@ -55,7 +55,7 @@
 
 - name: "Create docker-container for prometheus"
   docker_container:
-    user: "{{ (uid['ansible_facts']['getent_passwd'] | default('{test_: 1000}') | dict2items | first).value[1] }}"
+    user: "{{ (uid['ansible_facts']['getent_passwd'] | default('{{test_: 1000}}') | dict2items | first).value[1] }}"
     hostname: "{{ prometheus.docker.container_name }}"
     pull: true
     name: "{{ prometheus.docker.container_name }}"

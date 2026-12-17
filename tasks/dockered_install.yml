@@ -58,15 +58,12 @@
   ansible.builtin.set_fact:
     fake_value:
       - 1000
-      - 1000 
-- debug:
-    msg: "Fake value is {{ fake_value }}"
-- set_fact:
+      - 1000
     fake_user: "{{ dict() | combine({'getent_passwd': fake_value}) }}"
 - debug:
     msg: "Fake user is {{ fake_user }}"
 - set_fact:
-    uid: "{{ uid | default({}) | combine({'ansible_facts': dict()}) }}"
+    uid: "{{ uid | default({}) | combine({'ansible_facts': fake_user}) }}"
 
 - debug:
     msg: "User ID of {{ prometheus_docker_user }} is {{ uid }}"

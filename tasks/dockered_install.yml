@@ -53,8 +53,11 @@
     key: "{{ prometheus_docker_user }}"
   register: uid
 
+- debug:
+    msg: "User ID of {{ prometheus_docker_user }} is {{ uid }}"
+
 - name: "Create docker-container for prometheus"
-  docker_container:
+  community.docker.docker_container:
     user: "{{ (uid['ansible_facts']['getent_passwd'] | default('') | dict | dict2items | first).value[1] | default(1000) }}"
     hostname: "{{ prometheus.docker.container_name }}"
     pull: true

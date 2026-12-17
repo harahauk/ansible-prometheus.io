@@ -57,8 +57,7 @@
   when: ansible_check_mode
   ansible.builtin.set_fact:
     fake_value:
-      - 1000
-      - 1000
+      testuser: 1000
 - ansible.builtin.set_fact:
     fake_user: "{{ dict() | combine({'getent_passwd': fake_value}) }}"
 - debug:
@@ -67,7 +66,7 @@
     uid: "{{ uid | default({}) | combine({'ansible_facts': fake_user}) }}"
 
 - debug:
-    msg: "User ID of {{ prometheus_docker_user }} is {{ uid }}"
+    msg: "{{ uid }}"
 
 - name: "Create docker-container for prometheus"
   community.docker.docker_container:

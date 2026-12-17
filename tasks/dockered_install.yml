@@ -22,11 +22,11 @@
 - name: "Create data directories for docker container"
   file:
     state: directory
-    path: "{{ item }}"
+    path: "{{ item.value }}"
     owner: "{{ prometheus_docker_user }}"
   become: true
   become_user: "{{ docker_user }}"
-  with_items: "{{ prometheus.docker.volumes | map(attribute='value') | list }}"
+  with_items: "{{ prometheus.docker.volumes }}"
 
 #TODO: Test - much is rewritten
 - name: "Creating a backup of the prometheus instance and configuration"

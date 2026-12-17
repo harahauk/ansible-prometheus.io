@@ -20,7 +20,7 @@
 - name: "Create data directories for docker container"
   file:
     state: directory
-    path: "{{ item.value }}"
+    path: "{{ item }}"
     owner: "{{ prometheus_docker_user }}"
   become: true
   become_user: "{{ docker_user }}"

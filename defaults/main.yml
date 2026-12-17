@@ -2,7 +2,7 @@
 # defaults file for ansible-prometheus.io
 
 base_download_url: "https://github.com/prometheus/prometheus/releases/download" # v3.9.1/prometheus-3.9.1.linux-amd64.tar.gz
-prometheus_dockered_install: false
+prometheus_dockered_install: true
 prometheus_version: "latest" # "3.9.1"
 prometheus_docker_image: "prom/prometheus:{{ prometheus_version }}"
 prometheus_docker_user: "prometheus"

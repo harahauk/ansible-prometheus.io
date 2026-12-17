@@ -61,7 +61,7 @@
 - ansible.builtin.set_fact:
     fake_user: "{{ dict() | combine({'getent_passwd': fake_value}) }}"
 - ansible.builtin.set_fact:
-    prometheus['docker']['user']: "ansible" # TODO: dynamic
+    prometheus.docker.user: "ansible" # TODO: dynamic
 - debug:
     msg: "Fake user is {{ fake_user }}"
 - set_fact:

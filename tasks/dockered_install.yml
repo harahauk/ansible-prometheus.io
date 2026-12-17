@@ -56,7 +56,7 @@
 - name: "In --check mode we create fake values"
   when: ansible_check_mode
   ansible.builtin.set_fact:
-    fake_value: "{%- set fake_value = [1000, 1000] -%}"
+    fake_value: "{% set fake_value = [1000, 1000] | list %}"
 - debug:
     msg: "Fake value is {{ fake_value }}"
 - set_fact:

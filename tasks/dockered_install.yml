@@ -7,7 +7,7 @@
     name: "{{ item }}"
     appends: true
   become: true
-  with_items: "{{ prometheus.networks }}"
+  with_items: "{{ prometheus.docker.networks }}"
 
 - name: "Include {{ prometheus_docker_user }} in the docker-group"
   user:
@@ -86,7 +86,7 @@
     #   GF_SECURITY_ADMIN_PASSWORD: "{{ prometheus_admin_password }}"
     #   GF_SERVER_DOMAIN: "{{ prometheus_fqdn }}"
     #   TZ: "{{ timezone }}"
-    networks: "{{ prometheus.networks | map('regex_replace', '^(.*)$', '{\"name\": \"\\1\"}') | map('from_json') | list }}" # The last mumbo jumpo is a regex to get a dictionary from a list with "name" as a key.
+    networks: "{{ prometheus.docker.networks | map('regex_replace', '^(.*)$', '{\"name\": \"\\1\"}') | map('from_json') | list }}" # The last mumbo jumpo is a regex to get a dictionary from a list with "name" as a key.
   tags:
     - docker
   become: true

@@ -1,0 +1,114 @@
+---
+# tasks file for ansible-docker-grafana
+
+- name: "Create the network used by Grafana to be able to communicate with proxy and ELK-stack"
+  when: false
+  docker_network:
+    name: "{{ item }}"
+    appends: true
+  become: true
+  with_items: "{{ grafana.networks }}"
+
+- name: "Include {{ prometheus_docker_user }} in the docker-group"
+  user:
+    name: "{{ prometheus_docker_user }}"
+    groups: "docker"
+    append: true
+    state: present
+  become: true
+
+- name: "Create data directories for docker container"
+  file:
+    path: "{{ prometheus.directories.data }}"
+    state: directory
+  become: true
+  become_user: "{{ docker_user }}"
+
+#TODO: Test - much is rewritten
+- name: "Creating a backup of the Grafana instance and configuration"
+  when: false
+  include_tasks: create_backup.yml
+  tags:
+    - create_backup_grafana
+    - encrypt_backup
+  # when: grafana.create_backup
+
+#TODO:
+- name: "Restoring backup of the Grafana instance and configuration"
+  include_tasks: restore_backup.yml
+  tags:
+    - restore_backup
+  # when: grafana.restore_backup
+  when: false
+
+- name: "Get the user ID of the docker-user"
+  getent:
+    database: passwd
+    key: "{{ docker_user }}"
+  register: uid
+
+- name: "Create docker-container for prometheus"
+  docker_container:
+    user: "{{ (uid['ansible_facts']['getent_passwd'] | dict2items | first).value[1] }}"
+    hostname: "{{ prometheus.container_name }}"
+    pull: true
+    name: "{{ prometheus.container_name }}"
+    image: "{{ prometheus.docker_image }}"
+    state: "started"
+    restart_policy: "unless-stopped"
+    volumes: "{{ prometheus.volumes }}"
+    published_ports:
+    - "{{ prometheus_bind_interface }}:{{ prometheus_port }}:{{ prometheus_port }}"
+    # env:
+    #   ## GF_<SectionName>_<KeyName>
+    #   # Used for overriding grafana.ini-values.
+    #   # TODO: Revise all settings
+    #   # Testing
+    #   #GF_SECURITY_SECRET_KEY: "" # Apparently used in encrypting secrets and should be set. #FIXME:
+    #   GF_FEATURE_TOGGLES_ENABLE: "newNavigation"
+    #   GF_DEFAULT_INSTANCE_NAME: "{{ grafana_fqdn }}"
+    #   GF_DATABASE_WAL: "true" # Less 'database is locked' noise when using sqlite
+    #   GF_DATABASE_TRANSACTION_RETRIES: "20" # Waiting a bit when locked
+    #   GF_ALERTING_ENABLED: "true"
+    #   GF_SERVER_ROOT_URL: "https://{{ grafana_fqdn }}"
+    #   GF_INSTALL_PLUGINS: "{{ grafana_plugins }}"
+    #   GF_AUTH_ANONYMOUS_ORG_NAME: "{{ grafana_org_name }}"
+    #   GF_AUTH_ANONYMOUS_ENABLED: "false"
+    #   #GF_LIVE_ALLOWED_ORIGINS: "*" #FIXME: This is needed, but should be granulated
+    #   GF_SECURITY_COOKIE_SECURE: "true" # Needed because we use HTTPS-proxy
+    #   #GF_LOG_LEVEL: "debug" # Uncomment when debugging
+    #   #GF_DEFAULT_APP_MODE: "developement" # Debug logging, default is 'production'
+    #   #GF_LIVE_MAX_CONNECTIONS: "0" # Uncomment this to disable Grafana Live
+    #   ## Revised 2025
+    #   GF_SECURITY_ADMIN_USER: "admin"
+    #   GF_SECURITY_ADMIN_PASSWORD: "{{ grafana_admin_password }}"
+    #   GF_SERVER_DOMAIN: "{{ grafana_fqdn }}"
+    #   TZ: "{{ timezone }}"
+    networks: "{{ grafana.networks | map('regex_replace', '^(.*)$', '{\"name\": \"\\1\"}') | map('from_json') | list }}" # The last mumbo jumpo is a regex to get a dictionary from a list with "name" as a key.
+  tags:
+    - docker
+  become: true
+  become_user: "{{ prometheus_docker_user }}"
+
+- name: "Copy helper script for syncronizing .db-file"
+  when: false
+  template:
+    src: "templates/copy_db_to_new_host.sh"
+    dest: "/home/{{ docker_user }}/docker-data/grafana/copy_db_to_new_host.sh"
+    mode: "a+x"
+    owner: "{{ docker_user }}"
+  become: true
+
+- name: "Open port {{ grafana_port }} in Firewalld"
+  when: false
+  ignore_errors: yes # TODO: Write a proper 'when'
+  notify: "Restart Firewalld"
+  become: yes
+  firewalld:
+    port: "{{ grafana_port }}/tcp"
+    state: enabled
+    permanent: yes
+
+- ansible.builtin.meta: flush_handlers
+
+- ansible.builtin.meta: end_play

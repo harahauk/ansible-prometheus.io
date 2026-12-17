@@ -6,6 +6,14 @@ prometheus_dockered_install: false
 prometheus_version: "latest" # "3.9.1"
 prometheus_docker_image: "prom/prometheus:{{ prometheus_version }}"
 prometheus_docker_user: "prometheus"
+# TODO: make optional # 9090: Prometheus server web UI and API
+# TODO: make optional # 9091: Pushgateway (when you need to push metrics instead of having them scraped)
+# TODO: make optional # 9093: Alertmanager
+# TODO: make optional # 9100: Node Exporter (for machine metrics)
+# TODO: make optional # 9104: MySQL Exporter
+# TODO: make optional # 9114: Elasticsearch Exporter
+# TODO: make optional # 9115: Blackbox Exporter (for probing endpoints from the outside; see our Blackbox Exporter guide)
+# TODO: make optional # 9182: SNMP Exporter
 
 prometheus:
   user: "{{ prometheus_docker_user }}"
@@ -13,3 +21,12 @@ prometheus:
     extraction: /usr/local/lib64
     data: /var/lib/prometheus
     logs: /var/log/prometheus
+  ports:
+    prometheus: 9090
+    pushgateway: 9091
+    alertmanager: 9093
+    node_exporter: 9100
+    mysql_exporter: 9104
+    elasticsearch_exporter: 9114
+    blackbox_exporter: 9115
+    snmp_exporter: 9182

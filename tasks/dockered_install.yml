@@ -3,6 +3,11 @@
 - debug:
     msg: "{{ prometheus }}"
 
+- name: "When debugging, overrided prometheus_docker_user to ansible"
+  ansible.builtin.set_fact:
+    prometheus_docker_user: "ansible"
+  when: ansible_check_mode | default(false)
+
 - name: "Create the network used by prometheus to be able to communicate with proxy and ELK-stack"
   when: false
   docker_network:
@@ -74,8 +79,12 @@
 # - set_fact:
 #     uid: "{{ uid | default({}) | combine({'ansible_facts': fake_user}) }}"
 
+- name: "Extracting the user ID of the docker-user"
+  ansible.builtin.set_fact:
+    user_id: "{{ (uid['ansible_facts']['getent_passwd'] | dict2items | first).value[1] | default(1000) }}"
+  when: not ansible_check_mode
 - ansible.builtin.set_fact:
-    user_id:  "{{ (uid['ansible_facts']['getent_passwd'] | dict2items | first).value[1] | default(1000) }}"
+    user_id: "{{ (uid['ansible_facts']['getent_passwd'] | dict2items | first).value[1] | default(1000) }}"
 
 - debug:
     msg: "{{ uid }}  and user_id is {{ user_id }}"

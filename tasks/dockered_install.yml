@@ -100,7 +100,7 @@
     image: "{{ prometheus.docker.image }}"
     state: "started"
     restart_policy: "unless-stopped"
-    volumes: "{{ prometheus.docker.volumes }}"
+    volumes: "{{ prometheus.docker.volumes | dict2items | list }}"
     # TODO: published_ports:
     #- "{{ prometheus_bind_interface }}:{{ prometheus_port }}:{{ prometheus_port }}"
     # env:

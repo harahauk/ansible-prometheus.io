@@ -81,10 +81,9 @@
 
 - name: "Create docker-container for prometheus"
   become: true
-  become_user: "{{ user_id }}"
-
+  become_user: "{{ prometheus_docker_user }}"
   community.docker.docker_container:
-    user: "{{ prometheus_docker_user }}"
+    user: "{{ user_id }}"
     hostname: "{{ prometheus.docker.container_name }}"
     pull: true
     name: "{{ prometheus.docker.container_name }}"

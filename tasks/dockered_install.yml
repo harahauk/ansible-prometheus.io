@@ -77,7 +77,7 @@
 #     user_id:  "{{ (uid['ansible_facts']['getent_passwd'] | dict2items | first).value[1] | default(1000) }}"
 
 - debug:
-    msg: "{{ uid }} and user_id is {{ user_id }}"
+    msg: "{{ uid }} " # and user_id is {{ user_id }}"
 
 - name: "Create docker-container for prometheus"
   become: true

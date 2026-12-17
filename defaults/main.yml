@@ -21,22 +21,22 @@ prometheus:
     extraction: "/usr/local/lib64"
     data: "/var/lib/prometheus"
     logs: "/var/log/prometheus"
-  ports:
-    prometheus: 9090
-    pushgateway: 9091
-    alertmanager: 9093
-    node_exporter: 9100
-    mysql_exporter: 9104
-    elasticsearch_exporter: 9114
-    blackbox_exporter: 9115
-    snmp_exporter: 9182
-  docker:
-    image: "{{ prometheus_docker_image }}"
-    container_name: "prometheus"
-    volumes:
-      - "{{ prometheus.directories.data }}:/prometheus"
-      - "{{ prometheus.directories.logs }}:/var/log/prometheus"
-    networks: # TODO: - [ ] Needs review and testing. Define the networks you want Prometheus to have access to
-      - "bridge"
-      - "webproxy"
-      - "elk_backend"
+#  ports:
+#    prometheus: 9090
+#    pushgateway: 9091
+#    alertmanager: 9093
+#    node_exporter: 9100
+#    mysql_exporter: 9104
+#    elasticsearch_exporter: 9114
+#    blackbox_exporter: 9115
+#    snmp_exporter: 9182
+#  docker:
+#    image: "{{ prometheus_docker_image }}"
+#    container_name: "prometheus"
+#    volumes:
+#      - "{{ prometheus.directories.data }}:/prometheus"
+#      - "{{ prometheus.directories.logs }}:/var/log/prometheus"
+#    networks: # TODO: - [ ] Needs review and testing. Define the networks you want Prometheus to have access to
+#      - "bridge"
+#      - "webproxy"
+#      - "elk_backend"

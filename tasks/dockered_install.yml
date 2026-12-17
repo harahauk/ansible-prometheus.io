@@ -154,4 +154,4 @@
 
 - ansible.builtin.meta: flush_handlers
 
-- ansible.builtin.meta: end_play
+- ansible.builtin.meta: end_role

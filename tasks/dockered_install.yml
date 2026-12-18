@@ -94,7 +94,7 @@
 
 - name: Build a volummes list for the docker-container
   ansible.builtin.set_fact:
-    prometheus_docker_volumes: "{{ prometheus.docker.volumes | dict2items | list }}"
+    prometheus_docker_volumes: "{{ prometheus.docker.volumes | dict2items | map(attribute='key') | list }}"
 - ansible.builtin.debug:
     msg: "The docker-volumes list is {{ prometheus_docker_volumes }}"
 

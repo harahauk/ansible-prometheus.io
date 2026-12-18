@@ -9,6 +9,14 @@
 
 - name: "Restart prometheus"
   become: true
+  notify: "Revive prometheus"
   community.docker.docker_container:
     name: "{{ prometheus.docker.container_name }}"
-    state: restarted
+    state: stopped
+
+- name: "Revive prometheus"
+  become: true
+  become_user: "{{ prometheus_docker_user }}"
+  community.docker.docker_container:
+    name: "{{ prometheus.docker.container_name }}"
+    state: started

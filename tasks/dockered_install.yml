@@ -1,6 +1,8 @@
 ---
 # tasks file for ansible-docker-prometheus
-- debug:
+- name: "List main config if debugging"
+  when: ansible_check_mode
+  ansible.builtin.debug:
     msg: "{{ prometheus }}"
 
 - name: "When debugging, overrided prometheus_docker_user to ansible"

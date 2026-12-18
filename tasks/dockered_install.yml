@@ -96,7 +96,7 @@
   ansible.builtin.set_fact:
     prometheus_docker_volumes: >-
       {%- set result = [] -%}
-      {%- for item in your_list -%}
+      {%- for item in prometheus.docker.volumes -%}
         {{- result.append(item.key ~ ':' ~ item.value ~ ':rw') or '' -}}
       {%- endfor -%}
       {{- result -}}

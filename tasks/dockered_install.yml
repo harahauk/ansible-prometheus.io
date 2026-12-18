@@ -108,7 +108,7 @@
     prometheus_docker_volumes: >-
       {%- set result = [] -%}
       {%- for item in prometheus.docker.volumes | dict2items -%}
-        {{- result.append(item.value | join(':') | joint(item.key) | join(':rw')) or '' -}}
+        {{- result.append(item.value | join(':') | join(item.key) | join(':rw')) or '' -}}
       {%- endfor -%}
       {{- result -}}
 

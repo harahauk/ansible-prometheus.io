@@ -89,6 +89,12 @@
   debug:
     msg: "The user ID of {{ prometheus_docker_user }} is {{ user_id }}\n {{ uid }}"
 
+- name: Build a volummes list for the docker-container
+  ansible.builtin.set_fact:
+    prometheus_docker_volumes: "{{ prometheus.docker.volumes | dict2items | map(attribute='value') | list }}"
+- ansible.builtin.debug:
+    msg: "The docker-volumes list is {{ prometheus_docker_volumes }}"
+
 - name: "Create docker-container for prometheus"
   become: true
   become_user: "{{ prometheus_docker_user }}"
@@ -101,7 +107,7 @@
     image: "{{ prometheus.docker.image }}"
     state: "started"
     restart_policy: "unless-stopped"
-    volumes: "{{ prometheus.docker.volumes | dict2items | list }}"
+    volumes: "{{ prometheus_docker_volumes }}"
     published_ports:
       - "{{ prometheus_bind_interface }}:{{ prometheus.ports.prometheus }}:{{ prometheus.ports.prometheus }}"
     # env:

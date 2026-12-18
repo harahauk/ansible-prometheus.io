@@ -57,16 +57,6 @@
     key: "{{ 'ansible' }}"
   register: uid
 
-- name: "Create data directories for docker container"
-  when: not ansible_check_mode # Reliant on user being created above, so skip in check-mode
-  ansible.builtin.file:
-    state: directory
-    path: "{{ item.value }}"
-    owner: "{{ user_id }}"
-    mode: "0755"
-  become: true
-  with_items: "{{ prometheus.docker.volumes | dict2items }}"
-
 # - name: "In '--check' mode we create fake values"
 #   when: ansible_check_mode
 #   ansible.builtin.set_fact:
@@ -92,6 +82,17 @@
   when: ansible_check_mode
   ansible.builtin.debug:
     msg: "The user ID of {{ prometheus_docker_user }} is {{ user_id }}\n {{ uid }}"
+
+- name: "Create data directories for docker container"
+  when: not ansible_check_mode # Reliant on user being created above, so skip in check-mode
+  ansible.builtin.file:
+    state: directory
+    path: "{{ item.value }}"
+    owner: "{{ user_id }}"
+    mode: "0755"
+  become: true
+  with_items: "{{ prometheus.docker.volumes | dict2items }}"
+
 
 - name: Build a volumes list for the docker-container
   ansible.builtin.set_fact:

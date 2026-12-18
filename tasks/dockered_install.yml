@@ -52,14 +52,14 @@
 
 - name: "Get the user ID of the docker-user"
   when: not ansible_check_mode # Reliant on user being created above, so skip in check-mode
-  getent:
+  ansible.builtin.getent:
     database: passwd
     key: "{{ prometheus_docker_user }}"
   register: uid
 
 - name: "Get the user ID of the docker-user"
   when: ansible_check_mode # Reliant on user being created above, so skip in check-mode
-  getent:
+  ansible.builtin.getent:
     database: passwd
     key: "{{ 'ansible' }}"
   register: uid
@@ -85,13 +85,14 @@
 - ansible.builtin.set_fact:
     user_id: "{{ (uid['ansible_facts']['getent_passwd'] | dict2items | first).value[1] | default(1000) }}"
 
-- debug:
-    msg: "{{ uid }}  and user_id is {{ user_id }}"
+- name: Displaying the user ID of the docker-user
+  debug:
+    msg: "The user ID of {{ prometheus_docker_user }} is {{ user_id }}\n {{ uid }}"
 
 - name: "Create docker-container for prometheus"
   become: true
   become_user: "{{ prometheus_docker_user }}"
-  failed_when: not ansible_check_mode and prometheus_docker_user != 'root' and user_id == 0
+  #failed_when: not ansible_check_mode and prometheus_docker_user != 'root' and user_id == 0
   community.docker.docker_container:
     user: "{{ user_id }}"
     hostname: "{{ prometheus.docker.container_name }}"

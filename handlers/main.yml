@@ -7,3 +7,8 @@
   firewalld:
     state: reloaded
 
+- name: "Restart prometheus"
+  become: true
+  community.docker.docker_container:
+    name: "{{ prometheus.docker.container_name }}"
+    state: restarted

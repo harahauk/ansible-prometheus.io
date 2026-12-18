@@ -93,26 +93,6 @@
   ansible.builtin.debug:
     msg: "The user ID of {{ prometheus_docker_user }} is {{ user_id }}\n {{ uid }}"
 
-- name: Build a volummes list for the docker-container
-  when: false
-  ansible.builtin.set_fact:
-    prometheus_docker_volumes: >-
-      {%- set result = [] -%}
-      {%- for item in prometheus.docker.volumes | dict2items -%}
-        {{- result.append(item.value ~ ':' ~ item.key ~ ':rw') or '' -}}
-      {%- endfor -%}
-      {{- result |-}}
-
-- name: Build a volummes list for the docker-container
-  when: false
-  ansible.builtin.set_fact:
-    prometheus_docker_volumes: >-
-      {%- set result = [] -%}
-      {%- for item in prometheus.docker.volumes | dict2items -%}
-        {{- result.append(item.value | join(':') | join(item.key) | join(':rw')) or '' -}}
-      {%- endfor -%}
-      {{- result -}}
-
 - name: Build a volumes list for the docker-container
   ansible.builtin.set_fact:
     prometheus_docker_volumes: >-
@@ -126,12 +106,16 @@
         | list
       }}
 
-
-- name: "Display list of volumes one by one"
-  ansible.builtin.debug:
-    msg: "START{{ item }}END"
-  with_items: "{{ prometheus_docker_volumes }}"
-
+- name: "Render the prometheus configuration file"
+  become: true
+  notify:
+    - "Restart prometheus"
+  ansible.builtin.template:
+    src: "templates/prometheus.yml.j2"
+    dest: "{{ prometheus_base_dir }}/config/prometheus.yml"
+    owner: "{{ prometheus_docker_user }}"
+    group: root
+    mode: "0644"
 
 - name: "Create docker-container for prometheus"
   become: true

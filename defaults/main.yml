@@ -15,7 +15,7 @@ prometheus_bind_interface: "127.0.0.1"
 
 prometheus_base_dir: "/home/{{ prometheus_docker_user }}/.config/docker-data/prometheus"
 prometheus_directories:
-  extraction: "{{ prometheus_base_dir }}/extraction"
+  "/etc/prometheus": "{{ prometheus_base_dir }}/config"
   "/prometheus": "{{ prometheus_base_dir }}/data"
   "/var/log/prometheus": "{{ prometheus_base_dir }}/logs"
 

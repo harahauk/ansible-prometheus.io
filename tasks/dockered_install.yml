@@ -28,10 +28,11 @@
 
 - name: "Create data directories for docker container"
   when: not ansible_check_mode # Reliant on user being created above, so skip in check-mode
-  file:
+  ansible.builtin.file:
     state: directory
     path: "{{ item.value }}"
     owner: "{{ prometheus_docker_user }}"
+    mode: "0755"
   become: true
   with_items: "{{ prometheus.docker.volumes | dict2items }}"
 
@@ -93,7 +94,7 @@
 
 - name: Build a volummes list for the docker-container
   ansible.builtin.set_fact:
-    prometheus_docker_volumes: "{{ prometheus.docker.volumes | dict2items | map(attribute='value') | list }}"
+    prometheus_docker_volumes: "{{ prometheus.docker.volumes | dict2items | list }}"
 - ansible.builtin.debug:
     msg: "The docker-volumes list is {{ prometheus_docker_volumes }}"
 

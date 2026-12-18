@@ -1,7 +1,7 @@
 galaxy_info:
   author: Harald Hauknes <harald at hauknes dot org>
-  description: Deployment of prometheus.io
-  company:
+  description: Deployment of prometheus.io as a docker-container or as a binary on the host. This role is intended to be used with the docker role, and will create a docker-container for prometheus.io, or install prometheus.io as a binary on the host.
+  company: hauknes.org
 
   # If the issue tracker for your role is not on github, uncomment the
   # next line and provide a value
@@ -16,7 +16,7 @@ galaxy_info:
   # - CC-BY-4.0
   license: MIT
 
-  min_ansible_version: 2.1
+  min_ansible_version: 14.0.0
 
   # If this a Container Enabled role, provide the minimum Ansible Container version.
   # min_ansible_container_version:

@@ -94,13 +94,24 @@
     msg: "The user ID of {{ prometheus_docker_user }} is {{ user_id }}\n {{ uid }}"
 
 - name: Build a volummes list for the docker-container
+  when: false
   ansible.builtin.set_fact:
     prometheus_docker_volumes: >-
       {%- set result = [] -%}
       {%- for item in prometheus.docker.volumes | dict2items -%}
         {{- result.append(item.value ~ ':' ~ item.key ~ ':rw') or '' -}}
       {%- endfor -%}
-      {{- result -}}
+      {{- result |-}}
+
+- name: Build a volummes list for the docker-container
+  ansible.builtin.set_fact:
+    prometheus_docker_volumes: >-
+      {%- set result = [] -%}
+      {%- for item in prometheus.docker.volumes | dict2items -%}
+        {{- result.append(item.value | join(':') | joint(item.key) | join(':rw')) or '' -}}
+      {%- endfor -%}
+      {{- result |-}}
+
 
 - name: "Dispplay list of volumes one by one"
   ansible.builtin.debug:

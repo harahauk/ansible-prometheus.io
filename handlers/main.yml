@@ -2,6 +2,8 @@
 # handlers file for ansible-prometheus.io
 
 - name: "Restart Firewalld"
+  become: true
+  ignore_errors: true
   firewalld:
     state: reloaded
-  become: true
+

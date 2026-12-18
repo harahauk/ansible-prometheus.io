@@ -105,7 +105,6 @@
 - ansible.builtin.debug:
     msg: "The docker-volumes list is {{ prometheus_docker_volumes }}"
 
-- meta: end_play
 
 - name: "Create docker-container for prometheus"
   become: true

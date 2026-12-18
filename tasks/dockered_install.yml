@@ -116,7 +116,7 @@
 - name: "Dispplay list of volumes one by one"
   ansible.builtin.debug:
     msg: "START{{ item }}END"
-  with_items: "{{ prometheus.docker.volumes | dict2items }}"
+  with_items: "{{ prometheus_docker_volumes }}"
 
 
 - name: "Create docker-container for prometheus"

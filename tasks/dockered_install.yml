@@ -110,7 +110,7 @@
       {%- for item in prometheus.docker.volumes | dict2items -%}
         {{- result.append(item.value | join(':') | joint(item.key) | join(':rw')) or '' -}}
       {%- endfor -%}
-      {{- result |-}}
+      {{- result -}}
 
 
 - name: "Dispplay list of volumes one by one"

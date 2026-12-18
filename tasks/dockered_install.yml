@@ -26,16 +26,6 @@
     state: present
   become: true
 
-- name: "Create data directories for docker container"
-  when: not ansible_check_mode # Reliant on user being created above, so skip in check-mode
-  ansible.builtin.file:
-    state: directory
-    path: "{{ item.value }}"
-    owner: "{{ prometheus_docker_user }}"
-    mode: "0755"
-  become: true
-  with_items: "{{ prometheus.docker.volumes | dict2items }}"
-
 #TODO: Test - much is rewritten
 - name: "Creating a backup of the prometheus instance and configuration"
   when: false
@@ -66,6 +56,16 @@
     database: passwd
     key: "{{ 'ansible' }}"
   register: uid
+
+- name: "Create data directories for docker container"
+  when: not ansible_check_mode # Reliant on user being created above, so skip in check-mode
+  ansible.builtin.file:
+    state: directory
+    path: "{{ item.value }}"
+    owner: "{{ user_id }}"
+    mode: "0755"
+  become: true
+  with_items: "{{ prometheus.docker.volumes | dict2items }}"
 
 # - name: "In '--check' mode we create fake values"
 #   when: ansible_check_mode
@@ -113,7 +113,7 @@
   ansible.builtin.template:
     src: "templates/prometheus.yml.j2"
     dest: "{{ prometheus_base_dir }}/config/prometheus.yml"
-    owner: "{{ prometheus_docker_user }}"
+    owner: "{{ user_id }}"
     group: root
     mode: "0644"
 

@@ -102,8 +102,10 @@
       {%- endfor -%}
       {{- result -}}
 
-- ansible.builtin.debug:
-    msg: "The docker-volumes list is {{ prometheus_docker_volumes }}"
+- name: "Dispplay list of volumes one by one"
+  ansible.builtin.debug:
+    msg: "START{{ item }}END"
+  with_items: "{{ prometheus.docker.volumes }}"
 
 
 - name: "Create docker-container for prometheus"

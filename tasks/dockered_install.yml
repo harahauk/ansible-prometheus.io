@@ -104,6 +104,7 @@
       {{- result |-}}
 
 - name: Build a volummes list for the docker-container
+  when: false
   ansible.builtin.set_fact:
     prometheus_docker_volumes: >-
       {%- set result = [] -%}
@@ -112,8 +113,21 @@
       {%- endfor -%}
       {{- result -}}
 
+- name: Build a volumes list for the docker-container
+  ansible.builtin.set_fact:
+    prometheus_docker_volumes: >-
+      {{
+        prometheus.docker.volumes
+        | dict2items
+        | map(attribute='value')
+        | zip(prometheus.docker.volumes.keys())
+        | map('join', ':')
+        | map('regex_replace', '$', ':rw')
+        | list
+      }}
 
-- name: "Dispplay list of volumes one by one"
+
+- name: "Display list of volumes one by one"
   ansible.builtin.debug:
     msg: "START{{ item }}END"
   with_items: "{{ prometheus_docker_volumes }}"
